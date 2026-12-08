@@ -533,8 +533,8 @@ await FICHA.capacitacao.Adicionar_Nova_Capacitacao({
         local_treino: "Senai Santos",
         nota: 0,})
 
-console.log(FICHA.Exportar_Objeto());
-console.log(await FICHA.Exportar_MD());
+//console.log(FICHA.Exportar_Objeto());
+//console.log(await FICHA.Exportar_MD());
 
 
 

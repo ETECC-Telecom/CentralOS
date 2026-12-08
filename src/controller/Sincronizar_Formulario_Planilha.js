@@ -8,8 +8,17 @@ import { disparar_notificacao } from "./disparar_notificacao";
 
 export const EXPORTAR_PLANILHA = async (objetoData) => {
 
-    const URL_WEB_APP = `/api-google/macros/s/${Consultar_Planilha()}/exec`;
-    console.log(URL_WEB_APP)
+    let URL_WEB_APP = ""
+    
+    const isLocalHost = window.location.hostname;
+
+    if (isLocalHost === "localhost"){
+        URL_WEB_APP = `/api-google/macros/s/${Consultar_Planilha()}/exec`;
+    }else{
+        URL_WEB_APP = Consultar_Planilha();
+    }
+
+
     try {
         const resposta = await fetch(URL_WEB_APP, {
             method: "POST",
