@@ -2,7 +2,7 @@ import { openDB } from "idb";
 
 
 const NOME_BANCO = "CentralOS_DB";
-const VERSAO_BANCO = 7;
+const VERSAO_BANCO = 9;
 
 async function iniciarDB() {
   const db = await openDB(NOME_BANCO, VERSAO_BANCO, {
@@ -55,6 +55,21 @@ async function iniciarDB() {
           autoIncrement: true
         });
       }
+
+      if (!db.objectStoreNames.contains("dados_planilha")) {
+        const store = db.createObjectStore("dados_planilha", {
+          keyPath: "id",
+          autoIncrement: true
+        });
+        store.createIndex("tecnico", "tecnico", { unique: false });
+        store.createIndex("categoria", "categoria", { unique: false });
+        store.createIndex("data", "data", { unique: false });
+        store.createIndex("hora", "hora", { unique: false });
+        store.createIndex("dados", "dados", { unique: false });
+        store.createIndex("sinc", "sinc", { unique: false });
+      }
+
+
     }
   });
 

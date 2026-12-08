@@ -27,6 +27,16 @@ import { Componente_PIN } from './components/componente_PIN/componente_pin';
 
 import { Page_Relatorio } from './pages/page_relatorio/page_relatorio';
 
+//Páginas de Relatorios Externos
+import { Page_Relatorio_Externo } from './pages/page_relatorio_externo/page_relatorio_externo';
+import { Page_Formulario_Sem_Contato } from './pages/page_formulario_sem_contato/page_formulario_sem_contato';
+import { page_formulario_atraso_rota } from './pages/page_formulario_atraso_rota/page_formulario_atraso_rota';
+import { page_formulario_hora_extra } from './pages/page_formulario_hora_extra/page_formulario_hora_extra';
+import { page_formulario_imprevisto_rota } from './pages/page_formulario_imprevisto_rota/page_formulario_imprevisto_rota';
+import { page_formulario_desvio_rota } from './pages/page_formulario_desvio_rota/page_formulario_desvio_rota';
+import { page_formulario_reajuste_ponto } from './pages/page_formulario_reajuste_ponto/page_formulario_reajuste_ponto';
+import { page_formulario_chuva } from './pages/page_formulario_chuva/page_formulario_chuva';
+import { Page_Lista_Relatorios } from './pages/page_lista_relatorios/page_lista_relatorios';
 
 // Detecta se estamos no GitHub Pages ou Localhost
 const BASE_PATH = window.location.hostname.includes('github.io')
@@ -155,6 +165,45 @@ export class Main extends LitElement {
                 path: `${BASE_PATH}/ficha_treino`,
                 render: () => html`<page-ficha-treino></page-ficha-treino>`,
             },
+            //Rotas de Relatório Externo
+
+            {
+                path: `${BASE_PATH}/relatorio_externo`,
+                render: () => html`<page-relatorio-externo></page-relatorio-externo>`,
+            },
+            {
+                path: `${BASE_PATH}/formulario_cliente_sem_contato`,
+                render: () => html`<page-formulario-sem-contato></page-relatorio-externo>`,
+            },
+            {
+                path: `${BASE_PATH}/formulario_atraso_rota`,
+                render: () => html`<page-formulario-atraso-rota></page-formulario-atraso-rota>`,
+            },
+            {
+                path: `${BASE_PATH}/formulario_hora_extra`,
+                render: () => html`<page-formulario-hora-extra></page-formulario-hora_extra>`,
+            },
+            {
+                path: `${BASE_PATH}/formulario_imprevisto_rota`,
+                render: () => html`<page-formulario-imprevisto-rota></page-formulario-imprevisto-rota>`,
+            },
+            {
+                path: `${BASE_PATH}/formulario_desvio_rota`,
+                render: () => html`<page-formulario-desvio-rota></page-formulario-desvio-rota>`,
+            },
+            {
+                path: `${BASE_PATH}/formulario_reajuste_ponto`,
+                render: () => html`<page-formulario-reajuste-ponto></page-formulario-reajuste-ponto>`,
+            },
+            {
+                path: `${BASE_PATH}/formulario_chuva`,
+                render: () => html`<page-formulario-chuva></page-formulario-chuva>`,
+            },
+            {
+                path: `${BASE_PATH}/lista_relatorios`,
+                render: () => html`<page-lista-relatorio></page-lista-relatorio>`,
+            },
+
 
             {
                 path: '/perfil/:name',
@@ -166,6 +215,10 @@ export class Main extends LitElement {
                 path: `${BASE_PATH}/*`,
                 render: () => html`<erro-404></erro-404>`,
             }
+
+
+
+
 
         ]);
     }
@@ -205,5 +258,284 @@ export class Main extends LitElement {
 }
 
 customElements.define('main-element', Main);
+
+
+import Controller_Ficha_RPC from './controller/registro_performance_campo/Controller_Ficha_RPC';
+
+
+const FICHA = new Controller_Ficha_RPC();
+
+FICHA.SET_id();
+FICHA.SET_nome("Raphael dos Anjos");
+
+
+// Faz a requisição da imagem local
+const resposta = await fetch("/image1.webp");
+
+// Transforma a resposta em um Blob
+const blobDaImagem = await resposta.blob();
+
+FICHA.SET_perfil(blobDaImagem);
+
+FICHA.SET_cargo_atual("Técnico de Suporte Externo I");
+FICHA.SET_data_admissao("10/05/2024");
+FICHA.SET_resumo_perfil("At aliquip in kasd amet volutpat eos sadipscing no sit justo vulputate. Ipsum rebum dolore ut amet accumsan dolor rebum amet sit. Et ipsum augue consectetuer velit elitr et nonumy amet vulputate.");
+
+// Testando a intancia de historico de upgrade
+await FICHA.historico_upgrade.SET_historico({
+    data: "03/12/2024",
+    cargo: "Técnico de Suporte Externo II",
+    categoria: "Dissídio",
+})
+await FICHA.historico_upgrade.SET_historico({
+    data: "10/07/2025",
+    cargo: "Técnico de Suporte Externo III (Sênior)",
+    categoria: "Mérito",
+})
+await FICHA.historico_upgrade.SET_historico({
+    data: "03/12/2026",
+    cargo: "Líder de Campo – Suporte Externo",
+    categoria: "Mérito",
+})
+
+// Testando performance em campo
+
+await FICHA.indicadores_performance.SET_quantidade_os({
+    ano: 2026,
+    mes: 11,
+    qtd: 160,
+    relatorio: "O cara trabalhou bem esse ano, vagabundo brabo!",
+})
+await FICHA.indicadores_performance.SET_quantidade_os({
+    ano: 2026,
+    mes: 12,
+    qtd: 160,
+    relatorio: "O cara trabalhou bem esse ano, vagabundo brabo!",
+})
+await FICHA.indicadores_performance.SET_quantidade_os({
+    ano: 2027,
+    mes: 1,
+    qtd: 160,
+    relatorio: "O cara trabalhou bem esse ano, vagabundo brabo!",
+})
+
+
+await FICHA.indicadores_performance.SET_media_diaria_os({
+    ano: 2026,
+    mes: 12,
+    media: 6.4,
+    relatorio: "Dentro do padrão esperado pelo técnico",
+})
+
+await FICHA.indicadores_performance.SET_media_diaria_os({
+    ano: 2026,
+    mes: 11,
+    media: 8,
+    relatorio: "Dentro do padrão esperado pelo técnico",
+})
+
+await FICHA.indicadores_performance.SET_media_diaria_os({
+    ano: 2026,
+    mes: 5,
+    media: 4,
+    relatorio: "Dentro do padrão esperado pelo técnico",
+})
+
+await FICHA.indicadores_performance.SET_reincidencia({
+    ano: 2026,
+    mes: 12,
+    qtd_reincidencia: 2,
+    relatorio: "Técnico acabou obtendo duas reincidências por falha técnica em seu registro",
+})
+
+await FICHA.indicadores_performance.SET_reincidencia({
+    ano: 2026,
+    mes: 11,
+    qtd_reincidencia: 1,
+    relatorio: "Técnico acabou obtendo 1 reincidências por falha técnica em seu registro",
+})
+
+await FICHA.indicadores_performance.SET_reincidencia({
+    ano: 2026,
+    mes: 6,
+    qtd_reincidencia: 1,
+    relatorio: `Ut diam nulla facilisis esse nam kasd voluptua. Elitr invidunt est ea duo magna at lorem magna voluptua minim vero tincidunt amet laoreet autem facilisis takimata. Vel duo dolore vero at molestie consetetur sit ex sadipscing diam diam lobortis dolor kasd facilisis in sanctus sadipscing et ut elitr lorem sea. Invidunt volutpat nonumy nonumy justo odio lorem lorem sadipscing elitr invidunt sit aliquyam stet clita dolore amet nulla lorem eirmod. Ea et dolor no sit ut feugiat gubergren autem sed. Molestie sit vero magna vel no vero kasd dolore veniam stet lorem rebum lorem nulla in. 
+
+Ut diam nulla facilisis esse nam kasd voluptua. Elitr invidunt est ea duo magna at lorem magna voluptua minim vero tincidunt amet laoreet autem facilisis takimata. Vel duo dolore vero at molestie consetetur sit ex sadipscing diam diam lobortis dolor kasd facilisis in sanctus sadipscing et ut elitr lorem sea. Invidunt volutpat nonumy nonumy justo odio lorem lorem sadipscing elitr invidunt sit aliquyam stet clita dolore amet nulla lorem eirmod. Ea et dolor no sit ut feugiat gubergren autem sed. Molestie sit vero magna vel no vero kasd dolore veniam stet lorem rebum lorem nulla in. 
+`,
+})
+
+await FICHA.indicadores_performance.SET_ofensores({
+    ano: 2026,
+    mes: 11,
+    qtd_ofensores: 1,
+    relatorio: "Técnico acabou obtendo 1 ofensor por falha técnica em seu registro",
+})
+await FICHA.indicadores_performance.SET_ofensores({
+    ano: 2026,
+    mes: 12,
+    qtd_ofensores: 1,
+    relatorio: "Técnico acabou obtendo 1 ofensor por falha técnica em seu registro",
+})
+
+await FICHA.indicadores_performance.SET_advertencias({
+    ano: 2026,
+    mes: 5,
+    CI: "55258",
+    relatorio: "O técnico acabou levando uma advertência porquer é vacilão",
+})
+
+await FICHA.indicadores_performance.SET_advertencias({
+    ano: 2026,
+    mes: 5,
+    CI: "114587",
+    relatorio: "O técnico acabou levando mais uma advertência porquer é vacilão no mesmo mÊs",
+})
+
+await FICHA.indicadores_performance.SET_advertencias({
+    ano: 2026,
+    mes: 12,
+    CI: "114587",
+    relatorio: "O técnico acabou levando mais uma advertência porquer é vacilão no mesmo mÊs",
+})
+
+await FICHA.indicadores_performance.SET_advertencias({
+    ano: 2026,
+    mes: 12,
+    CI: "114587",
+    relatorio: "O técnico acabou levando mais uma advertência porquer é vacilão no mesmo mÊs",
+})
+
+await FICHA.indicadores_performance.SET_advertencias({
+    ano: 2026,
+    mes: 12,
+    CI: "114587",
+    relatorio: `
+Ut diam nulla facilisis esse nam kasd voluptua. Elitr invidunt est ea duo magna at lorem magna voluptua minim vero tincidunt amet laoreet autem facilisis takimata. Vel duo dolore vero at molestie consetetur sit ex sadipscing diam diam lobortis dolor kasd facilisis in sanctus sadipscing et ut elitr lorem sea. Invidunt volutpat nonumy nonumy justo odio lorem lorem sadipscing elitr invidunt sit aliquyam stet clita dolore amet nulla lorem eirmod. Ea et dolor no sit ut feugiat gubergren autem sed. Molestie sit vero magna vel no vero kasd dolore veniam stet lorem rebum lorem nulla in. 
+
+Ut diam nulla facilisis esse nam kasd voluptua. Elitr invidunt est ea duo magna at lorem magna voluptua minim vero tincidunt amet laoreet autem facilisis takimata. Vel duo dolore vero at molestie consetetur sit ex sadipscing diam diam lobortis dolor kasd facilisis in sanctus sadipscing et ut elitr lorem sea. Invidunt volutpat nonumy nonumy justo odio lorem lorem sadipscing elitr invidunt sit aliquyam stet clita dolore amet nulla lorem eirmod. Ea et dolor no sit ut feugiat gubergren autem sed. Molestie sit vero magna vel no vero kasd dolore veniam stet lorem rebum lorem nulla in. 
+`,
+})
+
+
+await FICHA.indicadores_performance.SET_advertencias({
+    ano: 2026,
+    mes: 12,
+    CI: "114587",
+    relatorio: "O técnico acabou levando mais uma advertência porquer é vacilão no mesmo mÊs",
+})
+
+await FICHA.indicadores_performance.SET_tmr({
+    ano: 2026,
+    mes: 11,
+    tmr_pj: "01:55:10",
+    tmr_pf: "02:10:00",
+    relatorio: "Teste",
+})
+
+await FICHA.indicadores_performance.SET_tmr({
+    ano: 2026,
+    mes: 12,
+    tmr_pj: "02:10:00",
+    tmr_pf: "01:55:10",
+    relatorio: "Teste",
+})
+await FICHA.indicadores_performance.SET_tmr({
+    ano: 2027,
+    mes: 12,
+    tmr_pj: "02:10:00",
+    tmr_pf: "01:55:10",
+    relatorio: "Teste",
+})
+await FICHA.indicadores_performance.SET_tmr({
+    ano: 2028,
+    mes: 12,
+    tmr_pj: "01:10:00",
+    tmr_pf: "01:55:10",
+    relatorio: "Teste",
+})
+
+
+//Testando o Gestão de Ativos e Segunrança:
+
+await FICHA.gestao_ativos_seguranca.SET_multas({
+    ano:"2025",
+    mes:"12",
+    CI:"55417",
+    relatorio:"Teste de relatorio para Registro",
+})
+
+await FICHA.gestao_ativos_seguranca.SET_multas({
+    ano:"2025",
+    mes:"11",
+    CI:"55417",
+    relatorio:"Teste de relatorio para Registro",
+})
+
+await FICHA.gestao_ativos_seguranca.SET_multas({
+    ano:"2025",
+    mes:"11",
+    CI:"55417",
+    relatorio:"Teste de relatorio para Registro",
+})
+
+await FICHA.gestao_ativos_seguranca.EDIT_multas(0,{
+    ano:"2026",
+    mes:"12",
+    CI:"55417",
+    relatorio:"Teste de relatorio para Registro",
+})
+
+await FICHA.gestao_ativos_seguranca.SET_sinitros({
+    ano:"2026",
+    mes:"12",
+    CI:"55417",
+    relatorio:"Teste de relatorio para Registro",
+})
+
+await FICHA.gestao_ativos_seguranca.SET_ativos({
+    ano:"2025",
+    mes:"12",
+    CI:"55417",
+    relatorio:"Teste de relatorio para Registro",
+})
+
+await FICHA.gestao_ativos_seguranca.SET_ferramental({
+    ano:"2024",
+    mes:"5",
+    CI:"55417",
+    relatorio:"Teste de relatorio para Registro",
+})
+
+//Verificando Softskill
+
+await FICHA.softskills.elevar_nivel_softskill(0, "Elevando Nível")
+await FICHA.softskills.elevar_nivel_softskill(0, "Elevando Nível")
+await FICHA.softskills.elevar_nivel_softskill(0, "Elevando Nível")
+await FICHA.softskills.reduzir_nivel_softskill(0, "Elevando Nível")
+
+//Verificando Habilidades Técnicas.
+
+await FICHA.habilidades_tecnicas.justificar_nao_ensinado(0, "Teste")
+await FICHA.habilidades_tecnicas.justificar_teorico(1, "Teste")
+await FICHA.habilidades_tecnicas.justificar_pratico(2, "Teste")
+
+//Capacitação 
+
+await FICHA.capacitacao.Concluir_Capacitacao(0, "RElatório de Conclusão")
+await FICHA.capacitacao.Adicionar_Nova_Capacitacao({
+        nome: "Elétrica Predial Nv2", 
+        data: "2026-11-07",
+        relatorio: "Relatorio aleatório da capacitação!",
+        codigo_ci: "14452",
+        categoria: "Capacitação",
+        plataforma: "Senai",
+        local_treino: "Senai Santos",
+        nota: 0,})
+
+console.log(FICHA.Exportar_Objeto());
+console.log(await FICHA.Exportar_MD());
+
+
 
 

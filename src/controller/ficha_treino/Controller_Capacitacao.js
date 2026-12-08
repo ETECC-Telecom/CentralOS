@@ -1,8 +1,10 @@
 import { Formatar_Data } from "../Formatar_data";
 import { CAPACITACOES } from "../../data/datas_capacitacoes";
+import { Capturar_Usuario } from "../cadastrar_usuario";
 
 export default class Capacitacao {
-    constructor(parameters) {
+    constructor({ onAlteracao = null }) {
+        this.onAlteracao = onAlteracao
         this.Capacitacao = [];
     }
 
@@ -75,19 +77,19 @@ export default class Capacitacao {
 
     }
 
-    validar_tamanho_estrutura = (valor = 0) =>{
-        const VALOR = parseInt(valor) 
-        
-        
+    validar_tamanho_estrutura = (valor = 0) => {
+        const VALOR = parseInt(valor)
+
+
         const TOTAL = this.Capacitacao.length - 1;
 
-        
-        if(VALOR > TOTAL){
-            return false; 
-        }else{
+
+        if (VALOR > TOTAL) {
+            return false;
+        } else {
             return true;
         }
-        
+
 
     }
 
@@ -96,16 +98,16 @@ export default class Capacitacao {
     //===============================================================================================================
 
     Exportar_Relatorio_MD_Fiberschool = () => {
-        let script = "## Capacitações\n\n"
+        let script = "## Capacitações\n"
 
         script += "### Capacitações FiberSchool\n\n"
 
         const CAPACITACOES_FIBER = this.Capacitacao.filter(item => item.categoria === "FiberSchool")
 
-        CAPACITACOES_FIBER.map((item)=>{
-            let validacao = `${item.data !== null? "!done":"!question"}`;
-            let data = `${item.data !== null? " - Finalizado em: "+item.data:""}`;
-            let relatorio = `${item.relatorio !== null? `${item.relatorio}\n\n`: "\n"}` 
+        CAPACITACOES_FIBER.map((item) => {
+            let validacao = `${item.data !== null ? "!done" : "!question"}`;
+            let data = `${item.data !== null ? " - Finalizado em: " + item.data : ""}`;
+            let relatorio = `${item.relatorio !== null ? `${item.relatorio}\n\n` : "\n"}`
 
             script += `> [${validacao}] ${item.nome} ${data};\n\n`
             script += relatorio;
@@ -118,48 +120,70 @@ export default class Capacitacao {
 
         script += "### Outras Capacitações\n\n"
 
-        OUTRAS_CAPACITACOES.map((item)=>{
-            let validacao = `${item.data !== null? "!done":"!question"}`;
-            let data = `${item.data !== null? " - Finalizado em: "+item.data:""}`;
-            let relatorio = `${item.relatorio !== null? `${item.relatorio}\n\n`: "\n"}` 
+        OUTRAS_CAPACITACOES.map((item) => {
+            let validacao = `${item.data !== null ? "!done" : "!question"}`;
+            let data = `${item.data !== null ? " - Finalizado em: " + item.data : ""}`;
+            let relatorio = `${item.relatorio !== null ? `${item.relatorio}\n\n` : "\n"}`
 
             script += `> [${validacao}] ${item.nome} ${data};\n\n`
             script += relatorio;
 
             //
         })
-      
+
 
         return script;
     }
 
+    Exportar_Objeto = () => {
+        return {
+            Capacitacao: this.Capacitacao,
+        }
+    }
+
+    Importar_Objeto = (Data) => {
+        this.Capacitacao = Data.Capacitacao;
+    }
     //===============================================================================================================
     //                       Funções de manipulação do Atributo
     //===============================================================================================================
 
-    Concluir_Capacitacao = (index = null, relatorio = null) =>{
+    Concluir_Capacitacao = async (index = null, relatorio = null) => {
         const INDEX = parseInt(index);
 
 
-        if(relatorio === null) return false;
-       
+        if (relatorio === null) return false;
+
         //Valida se o tamanho do index é maior que o tamanho do array;
-        
+
         const DATA_ATUAL = Temporal.Now.plainDateISO();
 
-        if (this.Capacitacao[INDEX].data === null){
+        if (this.Capacitacao[INDEX].data === null) {
             this.Capacitacao[INDEX].data = Formatar_Data(DATA_ATUAL);
         }
-        
+
         this.Capacitacao[INDEX].relatorio = relatorio;
+
+        if (this.onAlteracao != null) {
+            // Pega o momento exato agora (equivalente ao .toISOString() moderno)
+            const agora = Temporal.Now.instant();
+
+            this.onAlteracao({
+                timestamp: agora.toString(),
+                modulo: 'CAPACITAÇÃO',
+                operador: await Capturar_Usuario(),
+                acao: 'Concluiu',
+                detalhe: `O Técnico Concluiu a capacitação ${this.Capacitacao[INDEX].nome}`,
+            })
+        }
 
         return true
 
     }
 
     //Vamos permitir adicionar capacitações extras que o técnico possa aprender durante o treino!
-    Adicionar_Nova_Capacitacao = ({
-        nome = null, 
+    Adicionar_Nova_Capacitacao = async ({
+        nome = null,
         data = null,
         relatorio = null,
         codigo_ci = null,
@@ -167,10 +191,10 @@ export default class Capacitacao {
         plataforma = null,
         local_treino = null,
         nota = 0,
-    } = {}) =>{  
+    } = {}) => {
 
         if (data !== null) data = Formatar_Data(data);
-    
+
         if (nome === null) return false;
 
         this.Capacitacao.push({
@@ -183,6 +207,19 @@ export default class Capacitacao {
             local_treino: local_treino,
             nota: nota,
         })
+
+        if (this.onAlteracao != null) {
+            // Pega o momento exato agora (equivalente ao .toISOString() moderno)
+            const agora = Temporal.Now.instant();
+
+            this.onAlteracao({
+                timestamp: agora.toString(),
+                modulo: 'CAPACITAÇÃO',
+                operador: await Capturar_Usuario(),
+                acao: 'Aprendeu',
+                detalhe: `O Técnico aprendeu a capacitação ${nome} da categoria ${categoria}`,
+            })
+        }
 
         return true;
 

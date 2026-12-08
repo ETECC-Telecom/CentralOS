@@ -1,8 +1,10 @@
 import { HABILIDADES } from "../../data/habilidades_tecnicas_ficha";
 import { Formatar_Data } from "../Formatar_data";
+import { Capturar_Usuario } from "../cadastrar_usuario";
 
 export default class Habilidades_Tecnicas_Ficha {
-    constructor(parameters) {
+    constructor({ onAlteracao = null }) {
+        this.onAlteracao = onAlteracao;
         this.habilidades = [];
     }
 
@@ -186,7 +188,7 @@ export default class Habilidades_Tecnicas_Ficha {
         if (relatorio === null) return null;
 
         return relatorio
-        
+
     }
 
     exportar_relatorio_habilidade_teorico = (index) => {
@@ -199,7 +201,7 @@ export default class Habilidades_Tecnicas_Ficha {
         if (relatorio === null) return null;
 
         return relatorio
-        
+
     }
 
     exportar_relatorio_habilidade_nao_ensinado = (index) => {
@@ -212,10 +214,10 @@ export default class Habilidades_Tecnicas_Ficha {
         if (relatorio === null) return null;
 
         return relatorio
-        
+
     }
 
-    sincronizar_estrura_habilidades = ()=>{
+    sincronizar_estrura_habilidades = () => {
         const NOVAS_HABILIDADES = HABILIDADES;
         const ANTIGAS_HABILIDADES = this.habilidades;
 
@@ -227,40 +229,51 @@ export default class Habilidades_Tecnicas_Ficha {
 
         APENAS_NOVOS.map(item => {
             const ELEMENTO = {
-                    nome: item.nome,
-                    categoria: item.categoria, // Categoria cadastrada ao qual a competência pertence;
-                    link: item.link,
-                    ensino: [
-                        false,
-                        false,
-                        false
-                    ],
-                    relatorio_evolutivo: {
-                        nao_ensinado: {
-                            relatorio: null,
-                            data: null,
-                        },
-                        teorico: {
-                            relatorio: null,
-                            data: null,
-                        },
-                        pratico: {
-                            relatorio: null,
-                            data: null,
-                        },
+                nome: item.nome,
+                categoria: item.categoria, // Categoria cadastrada ao qual a competência pertence;
+                link: item.link,
+                ensino: [
+                    false,
+                    false,
+                    false
+                ],
+                relatorio_evolutivo: {
+                    nao_ensinado: {
+                        relatorio: null,
+                        data: null,
                     },
-                }
+                    teorico: {
+                        relatorio: null,
+                        data: null,
+                    },
+                    pratico: {
+                        relatorio: null,
+                        data: null,
+                    },
+                },
+            }
             this.habilidades.push(ELEMENTO)
 
         })
         return true;
-        
+
     }
+
+    Exportar_Objeto = () => {
+        return {
+            habilidades: this.habilidades,
+        }
+    }
+
+    Importar_Objeto = (Data) => {
+        this.habilidades = Data.habilidades;
+    }
+
     //===============================================================================================================
     //                       Funções de manipulação do Atributo
     //===============================================================================================================
 
-    justificar_nao_ensinado = (id = null, relatorio = null) => {
+    justificar_nao_ensinado = async (id = null, relatorio = null) => {
         const RELATORIO = relatorio;
         const INDEX = parseInt(id);
 
@@ -274,11 +287,24 @@ export default class Habilidades_Tecnicas_Ficha {
         this.habilidades[INDEX].relatorio_evolutivo.nao_ensinado.relatorio = RELATORIO;
         this.habilidades[INDEX].relatorio_evolutivo.nao_ensinado.data = Formatar_Data(DATA_ATUAL);
 
+        if (this.onAlteracao != null) {
+            // Pega o momento exato agora (equivalente ao .toISOString() moderno)
+            const agora = Temporal.Now.instant();
+
+            this.onAlteracao({
+                timestamp: agora.toString(),
+                modulo: 'HABILIDADES',
+                operador: await Capturar_Usuario(),
+                acao: 'Não Ensinado',
+                detalhe: `O Técncio não aprendeu a habilidade: ${this.habilidades[INDEX].nome}`,
+            })
+        }
+
         return true
 
     }
 
-    justificar_teorico = (id = null, relatorio = null) => {
+    justificar_teorico = async (id = null, relatorio = null) => {
         const RELATORIO = relatorio;
         const INDEX = parseInt(id);
 
@@ -292,11 +318,24 @@ export default class Habilidades_Tecnicas_Ficha {
         this.habilidades[INDEX].relatorio_evolutivo.teorico.relatorio = RELATORIO;
         this.habilidades[INDEX].relatorio_evolutivo.teorico.data = Formatar_Data(DATA_ATUAL);
 
+        if (this.onAlteracao != null) {
+            // Pega o momento exato agora (equivalente ao .toISOString() moderno)
+            const agora = Temporal.Now.instant();
+
+            this.onAlteracao({
+                timestamp: agora.toString(),
+                modulo: 'HABILIDADES',
+                operador: await Capturar_Usuario(),
+                acao: 'Ensino Teórico',
+                detalhe: `O Técncio aprendeu teoricamente a habilidade: ${this.habilidades[INDEX].nome}`,
+            })
+        }
+
         return true
 
     }
 
-    justificar_pratico = (id = null, relatorio = null) => {
+    justificar_pratico = async (id = null, relatorio = null) => {
         const RELATORIO = relatorio;
         const INDEX = parseInt(id);
 
@@ -309,6 +348,19 @@ export default class Habilidades_Tecnicas_Ficha {
         this.habilidades[INDEX].ensino[2] = true;
         this.habilidades[INDEX].relatorio_evolutivo.pratico.relatorio = RELATORIO;
         this.habilidades[INDEX].relatorio_evolutivo.pratico.data = Formatar_Data(DATA_ATUAL);
+
+        if (this.onAlteracao != null) {
+            // Pega o momento exato agora (equivalente ao .toISOString() moderno)
+            const agora = Temporal.Now.instant();
+
+            this.onAlteracao({
+                timestamp: agora.toString(),
+                modulo: 'HABILIDADES',
+                operador: await Capturar_Usuario(),
+                acao: 'Ensino Prático',
+                detalhe: `O Técncio aprendeu na prática a habilidade: ${this.habilidades[INDEX].nome}`,
+            })
+        }
 
         return true
 

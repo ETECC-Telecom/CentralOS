@@ -1,0 +1,313 @@
+:host {
+  display: block;
+  box-sizing: border-box;
+  color: var(--text-color);
+  
+}
+
+/* Reset básico para o Shadow DOM */
+*,
+*::before,
+*::after {
+  box-sizing: inherit;
+  margin: 0;
+  padding: 0;
+}
+
+h2 {
+  color: var(--text-color);
+  text-align: center;
+}
+
+p {
+  font-size: var(--paragraph);
+  font-weight: 100;
+  text-align: left;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Estilização das Labels */
+.form-label {
+  font-size: 17px;
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: var(--btn-text-background-color);
+}
+
+/* Reset e Estilo Flat para Inputs de Texto, Select e Textarea */
+.form-input,
+.form-select,
+.form-textarea {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  /* Zera o visual padrão do navegador */
+
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 10px 12px;
+
+  border: 2px solid #e2e8f0;
+  border-radius: 6px;
+  /* Bordas levemente arredondadas */
+  background-color: #f8fafc;
+  color: #1a202c;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+/* Estados de Foco */
+.form-input:focus,
+.form-select:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: var(--destaque-color);
+  /* Azul Flat */
+  background-color: #ffffff;
+}
+
+.form-button {
+  font-size: 15px;
+  height: 45px;
+  -webkit-appearance: none;
+  appearance: none;
+  font-family: inherit;
+  background-color: var(--destaque-color);
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.form-button:hover {
+  background-color: var(--destaque-color);
+}
+
+.form-button:active {
+  background-color: var(--destaque-color);
+}
+
+.form-group {
+  margin-bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+}
+
+/* Customizações específicas do Select */
+.form-select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234a5568' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 16px;
+  padding-right: 40px;
+  /* Espaço para a seta customizada */
+}
+
+/* Reset e Estilo Flat para Inputs de Texto, Select e Textarea */
+
+.form-select {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  /* Zera o visual padrão do navegador */
+
+  width: 100%;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 15px;
+  padding: 10px 12px;
+
+  border: 2px solid #e2e8f0;
+  border-radius: 6px;
+  /* Bordas levemente arredondadas */
+  background-color: #f8fafc;
+  color: #1a202c;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+
+}
+
+/* Estados de Foco */
+.form-select:focus {
+  outline: none;
+  border-color: var(--destaque-color);
+  /* Azul Flat */
+  background-color: #ffffff;
+
+}
+
+#container-menu {
+  display: flex;
+  flex-direction: row;
+  gap: .5rem;
+  padding: .5rem;
+}
+
+
+
+
+
+.table-container {
+    max-width: 720px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: .5rem;
+    border: 1px solid var(--line-color);
+    box-shadow: 0 2px 8px rgba(155, 28, 28, 0.04);
+    overflow: hidden;
+  
+  }
+
+  .clean-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+  }
+
+  /* Cabeçalho discreto */
+  .clean-table thead th {
+    padding: 12px 16px;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--red-dark);
+    background-color: var(--red-soft);
+    border-bottom: 1px solid var(--red-border);
+    font-weight: 600;
+  }
+
+  /* Linhas horizontais finas dividindo os elementos */
+  .clean-table tbody tr {
+    border-bottom: 1px solid var(--line-color);
+    transition: background-color 0.15s ease;
+  }
+
+  .clean-table tbody tr:last-child {
+    border-bottom: none;
+  }
+
+  .clean-table tbody tr:hover {
+    background-color: #fffafa;
+  }
+
+  .clean-table td {
+    padding: 14px 16px;
+    vertical-align: middle;
+  }
+
+  /* Coluna 1: Status de Sincronização */
+  .col-status {
+    width: 48px;
+    text-align: center;
+  }
+
+  .sync-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+  }
+
+  .sync-badge.synced {
+    background-color: #ecfdf5;
+    color: #059669; /* Verde sutil para indicar sucesso */
+  }
+
+  .sync-badge.pending {
+    background-color: var(--red-soft);
+    color: var(--red-primary); /* Vermelho para indicar pendente/não sincronizado */
+  }
+
+  /* Coluna 2: Categoria + Data e Hora (conforme o wireframe) */
+  .item-category {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-main);
+    margin-bottom: 3px;
+  }
+
+  .item-datetime {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  /* Coluna 3: Botão de Relatório */
+  .col-action {
+    width: 56px;
+    text-align: right;
+  }
+
+  .btn-report {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%; /* Formato circular do seu esboço */
+    border: 1px solid var(--red-border);
+    background-color: #ffffff;
+    color: var(--red-primary);
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+
+  .btn-report:hover {
+    background-color: var(--red-primary);
+    color: #ffffff;
+    border-color: var(--red-primary);
+  }
+
+  .container_modal_background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 5000;
+
+    /* Centraliza o modal na tela */
+    display: flex;
+    justify-content: center;
+    padding:1rem 0 4rem 0;
+
+    /* Glassmorphism */
+    background: var(--background-color-alfa);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.container_modal{
+    color: var(--text-color);
+    background-color: var(--background-color);
+    padding: .5rem;
+    width: 95%;
+    border-radius: var(--border-radius);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap:1rem;
+    
+    
+}
+
+/* Telas grandes: Desktops (a partir de 1024px de largura) */
+@media (min-width: 1024px) {
+    .container_modal {
+        width: 60%;
+    }
+}

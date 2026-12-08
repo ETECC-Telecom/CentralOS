@@ -33,3 +33,10 @@ export const CAPACITACOES = [
     },
 
 ]
+
+export const CATEGORIAS_CAPACITACAO = [
+    "FiberSchool",
+    "Capacitação",
+    "Treinamento",
+    "Reciclagem",
+]

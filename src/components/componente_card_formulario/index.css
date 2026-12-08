@@ -1,0 +1,38 @@
+:host {
+    display: block;
+    box-sizing: border-box;
+    color: var(--text-color);
+  }
+
+  /* Reset básico para o Shadow DOM */
+  *, *::before, *::after {
+    box-sizing: inherit;
+    margin: 0;
+    padding: 0;
+  }
+  
+h2 {
+    color: var(--text-color);
+    text-align: center;
+}
+
+p {
+    font-size: var(--paragraph);
+    font-weight: 100;
+    text-align: left;
+}
+
+a{
+  text-decoration: none;
+}
+
+.container{
+  background-color: var(--btn-background-color);
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  padding: 1rem;
+  border-left: 5px solid var(--destaque-color);
+  border-radius: var(--border-radius);
+  color: var(--btn-background-color-invert)
+}

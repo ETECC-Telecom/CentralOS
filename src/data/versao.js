@@ -1,5 +1,5 @@
 
-export const VERSAO = "0.1.2";
+export const VERSAO = "0.2.0";
 export const DATA_ATUALIZACAO = "19/11/2026"
 export const HASH = "0a3f5b11cb1a343e3184590ed685a389b51ae7fa16e08b96bdee7fd6bc4da1aa";
 export const CHARGELOG = [
@@ -15,6 +15,17 @@ export const CHARGELOG = [
     //             },
     //         ]
     //     },
+
+    {
+        versao: "0.2.0",
+        data: "28 Novembro, 2026",
+        logs: [
+            {
+                tipo: 1, //1 = Novidades / Features, 2 = Melhorias e 3 = Correções (Bug Fixes)
+                descricao: "Novo sistema de formulários de justificativa/relato adicionado ao sistema, junto com sistema de lista e exportação.  "
+            },
+        ]
+    },
     {
         versao: "0.1.2",
         data: "19 Novembro, 2026",

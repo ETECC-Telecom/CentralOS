@@ -34,9 +34,9 @@ export default class Controller_Ficha_Treino {
         this.aprovacao = null;
         this.relatorio_aprovacao = null;
         this.CICLO = new Cronograma_Evolucao_Semanal();
-        this.SOFTSKILLS = new softskills(4);
-        this.HABILIDADES = new Habilidades_Tecnicas_Ficha();
-        this.CAPACITACOES = new Capacitacao();
+        this.SOFTSKILLS = new softskills({limite_nivel:4});
+        this.HABILIDADES = new Habilidades_Tecnicas_Ficha({});
+        this.CAPACITACOES = new Capacitacao({});
         this.NOTAS = new Controller_Notas();
     }
 

@@ -20,6 +20,7 @@
     --pattern-background: url(/src/assets/pattern-black.webp);
     --box-shadow: rgba(0, 0, 0, 0.125);
     
+    --Altura-botao-formulario: 79vh;
 
     /*Variáveis de Formulários*/
     --btn-background-color: #fefcf4;
@@ -36,6 +37,14 @@
     --paragraph: 0.9rem;
     --paragraph-info: 0.8rem;
 
+    /*Lista de Tabela*/
+    --red-primary: #ff3838;      /* Vermelho principal */
+    --red-dark: #9b1c1c;         /* Vermelho escuro para hover */
+    --red-soft: #fdf2f2;         /* Fundo avermelhado bem suave */
+    --red-border: #f8b4b4;       /* Borda sutil avermelhada */
+    --text-main: #1f2937;        /* Texto principal */
+    --text-muted: #6b7280;       /* Texto secundário (Data/Hora) */
+    --line-color: #f3e8e8;       /* Linha divisória fina e discreta */
 }
 
 /* Tema Escuro (ativado pela classe no body) */

@@ -66,6 +66,17 @@ export default defineConfig({
       }
     })
   ],
+  server: {
+    proxy: {
+      // Sempre que você chamar '/api-google' no fetch, o Vite redireciona para o Google
+      '/api-google': {
+        target: 'https://script.google.com',
+        changeOrigin: true,
+        secure: true,
+        rewrite: (path) => path.replace(/^\/api-google/, '')
+      }
+    }
+  },
   build: {
     outDir: 'build',
   }
